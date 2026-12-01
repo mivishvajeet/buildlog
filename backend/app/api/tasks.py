@@ -147,7 +147,9 @@ def update_task(
         db.commit()
     except IntegrityError as exc:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Task update conflicts with stored data") from exc
+        raise HTTPException(
+            status_code=409, detail="Task update conflicts with stored data"
+        ) from exc
     db.refresh(task)
     return task
 
