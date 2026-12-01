@@ -121,7 +121,9 @@ def update_milestone(
         db.commit()
     except IntegrityError as exc:
         db.rollback()
-        raise HTTPException(status_code=409, detail="Milestone update conflicts with stored data") from exc
+        raise HTTPException(
+            status_code=409, detail="Milestone update conflicts with stored data"
+        ) from exc
     db.refresh(milestone)
     return milestone
 
