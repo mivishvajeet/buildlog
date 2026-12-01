@@ -27,7 +27,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-The initial schema includes users, projects, repositories, project-repository mappings, milestones, and tasks. Authentication provides registration, login, and the current-user endpoint. Project CRUD is available under `/api/v1/projects` and every operation is scoped to the authenticated owner. Milestone and task CRUD will be added in subsequent increments.
+The initial schema includes users, projects, repositories, project-repository mappings, milestones, and tasks. Authentication provides registration, login, and the current-user endpoint. Project, milestone, and task operations are scoped to the authenticated owner.
 
 ## Project API
 
@@ -40,3 +40,27 @@ All project endpoints require `Authorization: Bearer <access_token>`.
 - `DELETE /api/v1/projects/{project_id}` — delete an owned project.
 
 Project slugs are generated per user and made unique automatically. Project visibility defaults to private; setting visibility to public does not publish a project. Public publishing is controlled separately by `is_published` and will be exposed through a dedicated publication workflow.
+
+## Milestone API
+
+All milestone endpoints require `Authorization: Bearer <access_token>` and a project owned by the authenticated user.
+
+- `POST /api/v1/projects/{project_id}/milestones` — create a milestone.
+- `GET /api/v1/projects/{project_id}/milestones` — list milestones (supports `offset`, `limit`).
+- `GET /api/v1/projects/{project_id}/milestones/{milestone_id}` — retrieve a milestone.
+- `PATCH /api/v1/projects/{project_id}/milestones/{milestone_id}` — update a milestone.
+- `DELETE /api/v1/projects/{project_id}/milestones/{milestone_id}` — delete a milestone.
+
+Milestone statuses: `planned`, `in_progress`, `completed`, `cancelled`. Weight must be greater than zero and supports up to two decimal places.
+
+## Task API
+
+All task endpoints require `Authorization: Bearer <access_token>` and a project owned by the authenticated user.
+
+- `POST /api/v1/projects/{project_id}/tasks` — create a task.
+- `GET /api/v1/projects/{project_id}/tasks` — list tasks (supports `offset`, `limit`, `status`, `milestone_id`).
+- `GET /api/v1/projects/{project_id}/tasks/{task_id}` — retrieve a task.
+- `PATCH /api/v1/projects/{project_id}/tasks/{task_id}` — update a task.
+- `DELETE /api/v1/projects/{project_id}/tasks/{task_id}` — delete a task.
+
+Task statuses: `todo`, `in_progress`, `blocked`, `done`, `cancelled`. Priorities: `low`, `medium`, `high`. A task's optional milestone must belong to the same project.
