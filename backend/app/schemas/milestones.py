@@ -11,7 +11,7 @@ MilestoneStatus = Literal["planned", "in_progress", "completed", "cancelled"]
 class MilestoneCreate(BaseModel):
     title: str = Field(min_length=1, max_length=180)
     description: str | None = Field(default=None, max_length=10000)
-    weight: Decimal = Field(default=Decimal("1.00"), gt=0, le=100)
+    weight: Decimal = Field(default=Decimal("1.00"), gt=0, max_digits=8, decimal_places=2)
     status: MilestoneStatus = "planned"
     due_date: date | None = None
     sort_order: int = Field(default=0, ge=0)
@@ -33,7 +33,7 @@ class MilestoneCreate(BaseModel):
 class MilestoneUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1, max_length=180)
     description: str | None = Field(default=None, max_length=10000)
-    weight: Decimal | None = Field(default=None, gt=0, le=100)
+    weight: Decimal | None = Field(default=None, gt=0, max_digits=8, decimal_places=2)
     status: MilestoneStatus | None = None
     due_date: date | None = None
     sort_order: int | None = Field(default=None, ge=0)
