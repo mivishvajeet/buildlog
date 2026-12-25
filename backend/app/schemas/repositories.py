@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 RepositoryVisibility = Literal["private", "public", "internal"]
 
@@ -39,6 +39,13 @@ class RepositoryCreate(BaseModel):
         if not value.startswith("https://github.com/"):
             raise ValueError("Repository URL must be an HTTPS GitHub URL")
         return value.rstrip("/")
+
+    @model_validator(mode="after")
+    def validate_repository_url_matches_name(self):
+        expected_url = f"https://github.com/{self.owner_login}/{self.name}"
+        if self.html_url != expected_url:
+            raise ValueError("Repository URL must match the supplied owner and repository name")
+        return self
 
 
 class RepositoryUpdate(BaseModel):
