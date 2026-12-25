@@ -83,4 +83,4 @@ Project-repository association endpoints:
 - `PATCH /api/v1/projects/{project_id}/repositories/{repository_id}` — set or unset the primary repository.
 - `DELETE /api/v1/projects/{project_id}/repositories/{repository_id}` — remove the association.
 
-Only one repository is marked primary per project. Repository creation here stores metadata; OAuth, GitHub API verification, and automatic repository import are part of the subsequent GitHub integration increment.
+Only one repository is marked primary per project. Repository creation stores the submitted GitHub metadata but does not independently verify it with GitHub. OAuth, GitHub API ownership verification, automatic repository import, and activity synchronization are part of the subsequent GitHub integration increment.
