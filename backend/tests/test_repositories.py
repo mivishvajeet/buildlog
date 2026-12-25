@@ -1,13 +1,14 @@
 from uuid import uuid4
 
 import pytest
-from app.core.database import get_db
-from app.main import app
-from app.models import Base
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
+
+from app.core.database import get_db
+from app.main import app
+from app.models import Base
 
 engine = create_engine(
     "sqlite://",
@@ -192,10 +193,37 @@ def test_repository_endpoints_require_authentication(client: TestClient) -> None
 @pytest.mark.parametrize(
     "payload",
     [
-        {"github_repository_id": 0, "owner_login": "owner", "name": "repo", "html_url": "https://github.com/owner/repo"},
-        {"github_repository_id": 300002, "owner_login": " ", "name": "repo", "html_url": "https://github.com/owner/repo"},
-        {"github_repository_id": 300003, "owner_login": "owner", "name": "repo", "html_url": "http://github.com/owner/repo"},
-        {"github_repository_id": 300004, "owner_login": "owner", "name": "repo", "visibility": "secret", "html_url": "https://github.com/owner/repo"},
+        {
+            "github_repository_id": 0,
+            "owner_login": "owner",
+            "name": "repo",
+            "html_url": "https://github.com/owner/repo",
+        },
+        {
+            "github_repository_id": 300002,
+            "owner_login": " ",
+            "name": "repo",
+            "html_url": "https://github.com/owner/repo",
+        },
+        {
+            "github_repository_id": 300003,
+            "owner_login": "owner",
+            "name": "repo",
+            "html_url": "http://github.com/owner/repo",
+        },
+        {
+            "github_repository_id": 300004,
+            "owner_login": "owner",
+            "name": "repo",
+            "visibility": "secret",
+            "html_url": "https://github.com/owner/repo",
+        },
+        {
+            "github_repository_id": 300005,
+            "owner_login": "owner",
+            "name": "repo",
+            "html_url": "https://github.com/another-owner/repo",
+        },
     ],
 )
 def test_repository_payload_validation(client: TestClient, payload: dict) -> None:
