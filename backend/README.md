@@ -27,7 +27,7 @@ pip install -e ".[dev]"
 pytest
 ```
 
-The initial schema includes users, projects, repositories, project-repository mappings, milestones, and tasks. Authentication provides registration, login, and the current-user endpoint. Project, milestone, and task operations are scoped to the authenticated owner.
+The initial schema includes users, projects, repositories, project-repository mappings, milestones, and tasks. Authentication provides registration, login, and the current-user endpoint. Project, milestone, task, and repository operations are scoped to the authenticated owner.
 
 ## Project API
 
@@ -64,3 +64,23 @@ All task endpoints require `Authorization: Bearer <access_token>` and a project 
 - `DELETE /api/v1/projects/{project_id}/tasks/{task_id}` — delete a task.
 
 Task statuses: `todo`, `in_progress`, `blocked`, `done`, `cancelled`. Priorities: `low`, `medium`, `high`. A task's optional milestone must belong to the same project.
+
+
+## Repository API
+
+All repository endpoints require `Authorization: Bearer <access_token>`. Repository records belong to the authenticated Buildlog user.
+
+- `POST /api/v1/repositories` — register repository metadata returned by a trusted GitHub integration.
+- `GET /api/v1/repositories` — list the authenticated user's repositories (`offset`, `limit`).
+- `GET /api/v1/repositories/{repository_id}` — retrieve an owned repository.
+- `PATCH /api/v1/repositories/{repository_id}` — update its default branch, visibility, or archived state.
+- `DELETE /api/v1/repositories/{repository_id}` — remove an owned repository and its project links.
+
+Project-repository association endpoints:
+
+- `POST /api/v1/projects/{project_id}/repositories` — link an owned repository to an owned project.
+- `GET /api/v1/projects/{project_id}/repositories` — list linked repositories.
+- `PATCH /api/v1/projects/{project_id}/repositories/{repository_id}` — set or unset the primary repository.
+- `DELETE /api/v1/projects/{project_id}/repositories/{repository_id}` — remove the association.
+
+Only one repository is marked primary per project. Repository creation stores the submitted GitHub metadata but does not independently verify it with GitHub. OAuth, GitHub API ownership verification, automatic repository import, and activity synchronization are part of the subsequent GitHub integration increment.
